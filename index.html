@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#003e61">
+    <meta name="theme-color" content="#ffffff">
     <title>Fähre Schlüttsiel – Langeneß</title>
 
     <!-- Icons: Browser (PC) -->
@@ -16,25 +16,24 @@
     <meta name="apple-mobile-web-app-title" content="Fähre">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <!-- Icons: Android (Web-App-Manifest) -->
     <link rel="manifest" href="site.webmanifest">
     <style>
+        /* Farben angelehnt an meinefaehre.faehre.de, damit der Wechsel dorthin nicht auffällt */
         :root {
-            --blue: #005a8c;
-            --blue-dark: #003e61;
-            --bg: #f7f9fa;
-            --card: #ffffff;
-            --text: #1a1a1a;
-            --muted: #5b6770;
-            --line: #c9d5de;
-            --stripe: #e8f1f8;
+            --red: #ab001e;
+            --red-button: #bd1129;
+            --blue: #004177;
+            --light: #e5eef5;
+            --muted: #4f7391;
+            --radius: 16px;
         }
         * { box-sizing: border-box; }
         body {
-            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: "Libre Franklin", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #fff;
+            color: var(--blue);
             margin: 0;
             padding-left: env(safe-area-inset-left, 0px);
             padding-right: env(safe-area-inset-right, 0px);
@@ -47,72 +46,65 @@
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
         }
-        button:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+        button:focus-visible { outline: 3px solid #83a8c3; outline-offset: 2px; }
         .container {
             max-width: 560px;
             margin: 0 auto;
-            background: var(--card);
-            min-height: 100vh;
+            padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(20px + env(safe-area-inset-bottom, 0px));
         }
-        @media (min-width: 600px) {
-            body { padding: 20px 10px; }
-            .container {
-                min-height: 0;
-                border-radius: 6px;
-                overflow: hidden;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            }
-        }
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
-            white-space: nowrap;
+        h1 {
+            margin: 0 0 14px;
+            padding: 15px 10px;
+            border-radius: var(--radius);
+            background: var(--red);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
         }
 
         /* Richtung */
         .directions {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            padding: 10px;
-            padding-top: calc(10px + env(safe-area-inset-top, 0px));
-            background: var(--blue-dark);
-            color: #fff;
+            gap: 10px;
+            margin-bottom: 14px;
         }
         .directions button {
             min-height: 64px;
-            padding: 8px;
+            padding: 8px 4px;
             font-size: 16px;
             font-weight: 600;
             line-height: 1.3;
-            border: 1px solid rgba(255,255,255,0.35);
-            border-radius: 6px;
-            background: transparent;
+            border: 2px solid var(--light);
+            border-radius: var(--radius);
+            background: #fff;
         }
         .directions button[aria-pressed="true"] {
-            background: rgba(255,255,255,0.12);
-            border: 2.5px solid #fff;
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
         }
 
         /* Kalender */
-        .calendar { padding: 12px 10px 4px; }
+        .calendar {
+            padding: 6px 8px 8px;
+            border: 2px solid var(--light);
+            border-radius: var(--radius);
+        }
         .month {
             display: grid;
             grid-template-columns: 48px 1fr 48px;
             align-items: center;
-            margin-bottom: 4px;
         }
-        .month h2 { margin: 0; font-size: 18px; text-align: center; color: var(--blue-dark); }
+        .month h2 { margin: 0; font-size: 18px; text-align: center; }
         .month button {
             height: 48px;
             border: 0;
             background: transparent;
             font-size: 28px;
             line-height: 1;
-            color: var(--blue);
         }
         .month button:disabled { opacity: 0.25; cursor: default; }
         .weekdays, .days {
@@ -123,44 +115,51 @@
         }
         .weekdays { font-size: 13px; color: var(--muted); padding: 4px 0; }
         /* Immer sechs Wochen hoch, damit der Suche-Knopf beim Blättern nicht springt */
-        .days { grid-template-rows: repeat(6, 46px); }
+        .days { grid-template-rows: repeat(6, 44px); }
         .days button {
-            border: 1px solid transparent;
-            border-radius: 6px;
+            border: 2px solid transparent;
+            border-radius: 12px;
             background: transparent;
             padding: 0;
             font-size: 17px;
             font-variant-numeric: tabular-nums;
         }
-        .days button:disabled { color: #a9b3ba; cursor: default; }
-        .days button.today { border-color: var(--blue); font-weight: 700; }
+        .days button:disabled { color: #a9bccb; cursor: default; }
+        .days button.today { border-color: #83a8c3; font-weight: 700; }
         .days button[aria-pressed="true"] {
-            background: var(--blue);
+            background: var(--red-button);
+            border-color: var(--red-button);
             color: #fff;
             font-weight: 700;
         }
         @media (hover: hover) {
-            .days button:not(:disabled):not([aria-pressed="true"]):hover { background: var(--stripe); }
+            .days button:not(:disabled):not([aria-pressed="true"]):hover { background: var(--light); }
         }
 
         /* Suche */
-        .search { padding: 8px 10px calc(16px + env(safe-area-inset-bottom, 0px)); }
+        .search p {
+            margin: 14px 0;
+            padding: 15px 8px;
+            border-radius: var(--radius);
+            background: var(--light);
+            text-align: center;
+            font-size: 17px;
+        }
         .search button {
             width: 100%;
             min-height: 54px;
             border: 0;
-            border-radius: 6px;
-            background: var(--blue-dark);
+            border-radius: 27px;
+            background: var(--red-button);
             color: #fff;
             font-size: 18px;
             font-weight: 700;
         }
-        .search p { margin: 0 0 10px; text-align: center; font-size: 15px; }
     </style>
 </head>
 <body>
 <main class="container">
-    <h1 class="visually-hidden">Fähre Schlüttsiel – Langeneß</h1>
+    <h1>Fähre Schlüttsiel – Langeneß</h1>
 
     <div class="directions" role="group" aria-label="Richtung">
         <button type="button" data-from="DESLQ" data-to="DE72C" aria-pressed="true">Schlüttsiel<br>nach Langeneß</button>
