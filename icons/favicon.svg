@@ -1,13 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs>
-  <g clip-path="url(#c)"><rect width="512" height="512" fill="#003e61"/>
-  <rect x="330" y="96" width="14" height="70" rx="4" fill="#fff"/>
-  <rect x="190" y="104" width="54" height="66" rx="6" fill="#e8a33d"/>
-  <rect x="150" y="150" width="224" height="60" rx="10" fill="#fff"/>
-  <rect x="104" y="198" width="304" height="66" rx="10" fill="#fff"/>
-  <g fill="#003e61"><rect x="174" y="170" width="176" height="20" rx="4"/></g>
-  <g fill="#e8a33d"><rect x="132" y="218" width="36" height="22" rx="4"/><rect x="185" y="218" width="36" height="22" rx="4"/><rect x="238" y="218" width="36" height="22" rx="4"/><rect x="291" y="218" width="36" height="22" rx="4"/><rect x="344" y="218" width="36" height="22" rx="4"/></g>
-  <path d="M48 254 H464 L420 400 H92z" fill="#fff"/><rect x="54" y="272" width="404" height="14" fill="#e8a33d"/>
-  <path d="M-128 330 q64 -36 128 0 t128 0 t128 0 t128 0 t128 0 t128 0 V700 H-128z" fill="#2a8cc6" opacity=".92"/><path d="M-128 330 q64 -36 128 0 t128 0 t128 0 t128 0 t128 0 t128 0" fill="none" stroke="#fff" stroke-width="14"/>
+  <g clip-path="url(#c)"><rect width="512" height="512" fill="#5b9bd0"/>
+  <g transform="translate(0 28)"><!-- Mast und Radom -->
+  <path d="M268 30 h10 l6 74 h-22z" fill="#f0a93c"/><rect x="238" y="54" width="70" height="8" rx="3" fill="#f0a93c"/>
+  <rect x="211" y="72" width="6" height="34" fill="#fff"/><circle cx="214" cy="68" r="12" fill="#fff"/>
+  <!-- Schornstein -->
+  <path d="M82 92 H124 L128 190 H76z" fill="#f0a93c"/><path d="M81 104 H124.500 L125 118 H80z" fill="#fff"/><path d="M80 118 H125 L126 134 H79z" fill="#d6283c"/><path d="M74 80 H132 L125 104 H81z" fill="#15181c"/>
+  <!-- Auto auf dem offenen Deck -->
+  <path d="M280 262 V244 q0 -8 8 -9 l12 -17 q4 -5 10 -5 h28 q6 0 10 5 l10 17 q10 1 10 10 V262z" fill="#d6283c"/><path d="M302 234 l9 -13 h12 v13z M329 234 v-13 h9 l8 13z" fill="#cfe4f2"/>
+  <!-- Bruecke, Stuetzen, Bordwand -->
+  <path fill="#fff" fill-rule="evenodd" d="M196 98 H356 V108 H348 V146 H400 V188 H392 L418 254 H466 V292 H40 V240 H56 V172 H140 V146 H204 V108 H196z
+    M124 194 L108 238 H158 V194z M178 194 V238 H222 V194z M242 194 V238 L250 256 H398 L372 194z"/>
+  <g fill="#0f2f47"><rect x="214" y="114" width="22" height="22" rx="3"/><rect x="241" y="114" width="22" height="22" rx="3"/><rect x="268" y="114" width="22" height="22" rx="3"/><rect x="295" y="114" width="22" height="22" rx="3"/><rect x="322" y="114" width="20" height="22" rx="3"/>
+  <rect x="112" y="256" width="14" height="22" rx="3"/><rect x="152" y="256" width="14" height="22" rx="3"/><rect x="176" y="256" width="14" height="22" rx="3"/><rect x="200" y="256" width="14" height="22" rx="3"/></g>
+  <!-- Rumpf und Bugklappe -->
+  <path d="M36 290 H482 L436 380 H60z" fill="#15181c"/><rect x="318" y="284" width="172" height="12" rx="4" fill="#a4553a"/>
+  <path d="M-128 350 q64 -36 128 0 t128 0 t128 0 t128 0 t128 0 t128 0 V700 H-128z" fill="#00507f"/><path d="M-128 350 q64 -36 128 0 t128 0 t128 0 t128 0 t128 0 t128 0" fill="none" stroke="#fff" stroke-width="14"/></g>
   </g>
 </svg>
