@@ -1,7 +1,7 @@
 {
-  "name": "Fähre Schlüttsiel – Langeneß",
+  "name": "Fähre Schlüttsiel – Langeneß – Hooge",
   "short_name": "Fähre",
-  "description": "Fahrplansuche für die Fähre zwischen Schlüttsiel und Langeneß",
+  "description": "Fahrplansuche für die Fähre von Schlüttsiel nach Langeneß und Hooge",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

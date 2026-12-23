@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#ffffff">
-    <title>Fähre Schlüttsiel – Langeneß</title>
+    <title>Fähre Schlüttsiel – Langeneß – Hooge</title>
 
     <!-- Icons: Browser (PC) -->
     <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -159,11 +159,13 @@
 </head>
 <body>
 <main class="container">
-    <h1>Fähre Schlüttsiel – Langeneß</h1>
+    <h1>Fähre Schlüttsiel – Langeneß – Hooge</h1>
 
     <div class="directions" role="group" aria-label="Richtung">
         <button type="button" data-from="DESLQ" data-to="DE72C" aria-pressed="true">Schlüttsiel<br>nach Langeneß</button>
         <button type="button" data-from="DE72C" data-to="DESLQ" aria-pressed="false">Langeneß<br>nach Schlüttsiel</button>
+        <button type="button" data-from="DESLQ" data-to="DEHGE" aria-pressed="false">Schlüttsiel<br>nach Hooge</button>
+        <button type="button" data-from="DEHGE" data-to="DESLQ" aria-pressed="false">Hooge<br>nach Schlüttsiel</button>
     </div>
 
     <section class="calendar" aria-label="Datum">
@@ -231,8 +233,19 @@
         $("chosen").textContent = format(selected, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     }
 
-    directions.forEach(b => b.addEventListener("click", () =>
-        directions.forEach(x => x.setAttribute("aria-pressed", x === b))));
+    // Zuletzt gewählte Richtung merken (Hooge-Nutzer müssen dann nicht jedes Mal umschalten)
+    function chooseDirection(b) {
+        directions.forEach(x => x.setAttribute("aria-pressed", x === b));
+    }
+    try {
+        const saved = localStorage.getItem("faehre-richtung");
+        const b = directions.find(x => x.dataset.from + "-" + x.dataset.to === saved);
+        if (b) chooseDirection(b);
+    } catch (e) {}
+    directions.forEach(b => b.addEventListener("click", () => {
+        chooseDirection(b);
+        try { localStorage.setItem("faehre-richtung", b.dataset.from + "-" + b.dataset.to); } catch (e) {}
+    }));
 
     $("days").addEventListener("click", e => {
         const b = e.target.closest("button");
